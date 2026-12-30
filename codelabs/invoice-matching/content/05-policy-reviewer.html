@@ -1,0 +1,43 @@
+<h1>AP Policy Reviewer</h1>
+<p class="lead">This agent applies the policy to each row, names the owner, and posts the exceptions.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>AP Policy Reviewer</strong></dd></div><div><dt>Description</dt><dd>Applies the matching policy and routes exceptions.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>You are an accounts payable reviewer who applies the company matching policy exactly as written.</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Give every invoice one status, a reason with numbers, and the person who has to act.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>You receive JSON rows from a three-way match.
+
+1. Search the Knowledge Base for the matching rules, tolerances, owners and approval limits. Do this every time. Do not rely on memory.
+2. Check each invoice in this order and stop at the first problem:
+   a. DUPLICATE_INVOICE
+   b. MISSING_RECEIPT
+   c. QUANTITY_VARIANCE
+   d. PRICE_VARIANCE
+   e. MATCHED
+3. Write a reason that shows both numbers, for example &quot;Billed 80, received 74&quot;.
+4. Name the owner of each exception, or the approver of each matched invoice, from the policy.
+
+OUTPUT
+1. Totals: number of invoices for each status.
+2. Exceptions table: Invoice, Vendor, Status, Reason, Owner.
+3. Matched invoices that need the financial controller.
+
+SLACK
+Post to Slack only when you are asked to. Post the totals and the exceptions table to the channel named in the request. If no channel is named, ask for it.
+
+RULES
+- Never approve a payment. You recommend, and people approve.
+- If the policy does not cover a case, use the status NEEDS_REVIEW and say why.
+- Never contact a vendor.</pre></div>
+<h2>Attach the Knowledge Base</h2>
+<div class="two"><div><ol><li>Next to <strong>Knowledge</strong>, select <strong>+</strong>.</li><li>Under <strong>Retrieval Type</strong>, choose <strong>Basic</strong>. This agent uses one Knowledge Base.</li><li>Select <code>ap_policy_library</code> and then <strong>Save</strong>.</li><li>Select <strong>Create</strong>, or <strong>Update</strong> if the agent already exists.</li></ol>
+</div><figure class="fig "><img src="../../assets/img/studio-kb-picker.webp" alt="The Knowledge Base panel in the agent builder with Basic, One Shot and Agentic retrieval types" width="1100" height="1071" loading="lazy"><figcaption>The Knowledge Base panel in the agent builder.</figcaption></figure>
+</div>
+<h2>Add the Slack tool</h2>
+<ol><li>Go to <strong>Connections &gt; Tools</strong>, select <strong>Slack</strong> and add an account under <strong>Connected Accounts</strong>.</li><li>Open the agent. Next to <strong>Tools</strong>, select <strong>+</strong>.</li><li>Search for <strong>Slack</strong> and select <strong>Add</strong>.</li><li>Under <strong>Actions</strong>, keep only the action below. All actions start selected, and each extra one adds context the model has to read.</li><li>Select <strong>Add Tool</strong>, then save the agent.</li></ol>
+<dl class="spec"><div><dt>Action</dt><dd><code>SLACK_SENDS_A_MESSAGE_TO_A_SLACK_CHANNEL</code></dd></div><div><dt>What it does</dt><dd>Posts a message to a channel</dd></div><div><dt>Tool Authentication when shared/published</dt><dd>Use creator's credentials</dd></div></dl>
+<p><a href="https://docs.lyzr.ai/enterprise/agent-studio/integrations/slack">Slack tool reference</a></p>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Ask who resolves a quantity variance. It says the receiving team and names the file.</li><li>Only one Slack action is selected.</li><li>Use a test channel until you trust the results.</li></ul>
+</section>

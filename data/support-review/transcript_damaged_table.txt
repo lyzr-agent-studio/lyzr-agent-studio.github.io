@@ -1,0 +1,16 @@
+CHAT TRANSCRIPT 1 (SAMPLE, MADE UP)
+Channel: website chat
+
+Agent: Hi, thanks for contacting Oakmere Home. My name is Dana. How can I help?
+Customer: My coffee table arrived with a cracked top. I wrote to you about this on Monday and nobody answered.
+Agent: Sorry about that. Could you share the order number and tell me which item it is?
+Customer: Order 48213, the Fenwick oak coffee table. It was delivered on 3 December. My email is j.rowe@example.com.
+Agent: Thank you. I can see order 48213 with one Fenwick oak coffee table, delivered on 3 December, and you are telling me the top is cracked. Is that right?
+Customer: Yes. The crack runs right across it. I need a table before my family visits, and I am quite frustrated.
+Agent: I can send you a replacement. You will need to pay USD 5 for the return shipping of the damaged one.
+Customer: I have to pay to return something you broke?
+Agent: That is our returns fee. The replacement will be sent soon.
+Customer: Fine. But I am not happy about paying.
+Agent: Understood. Is there anything else I can help you with today?
+Customer: No.
+Agent: Thank you for contacting Oakmere Home. Have a good day.

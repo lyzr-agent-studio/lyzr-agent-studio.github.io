@@ -1,0 +1,46 @@
+{
+  "title": "ABM Campaign Orchestrator",
+  "progressKey": "cobuild-abm-outreach",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-knowledge-base.html",
+      "title": "Knowledge Base"
+    },
+    {
+      "file": "03-account-research-agent.html",
+      "title": "Account Research Agent"
+    },
+    {
+      "file": "04-account-segmentation-agent.html",
+      "title": "Account Segmentation Agent"
+    },
+    {
+      "file": "05-persona-messaging-agent.html",
+      "title": "Persona Messaging Agent"
+    },
+    {
+      "file": "06-outreach-content-agent.html",
+      "title": "Outreach Content Agent"
+    },
+    {
+      "file": "07-campaign-assembly-agent.html",
+      "title": "Campaign Assembly Agent"
+    },
+    {
+      "file": "08-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "09-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "10-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

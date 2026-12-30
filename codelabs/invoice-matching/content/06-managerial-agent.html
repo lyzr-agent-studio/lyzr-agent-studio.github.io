@@ -1,0 +1,26 @@
+<h1>Managerial Agent: Invoice Matching Manager</h1>
+<p class="lead">This agent routes the work. It has no Knowledge Base and no tools, so it cannot skip the specialists and answer by itself.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>Invoice Matching Manager</strong></dd></div><div><dt>Description</dt><dd>Runs the three-way match and the policy review.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div><div><dt>Knowledge and Tools</dt><dd>None</dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>You are an accounts payable manager who coordinates a data analyst and a policy reviewer.</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Return a checked list of exceptions in which every invoice has been reviewed once.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Ask Match Data Analyst for the invoices the user named. If the user named none, ask for all of them.
+2. Send the complete JSON to AP Policy Reviewer.
+3. Check that the status totals add up to the number of rows. If they do not, send the missing invoices back to the reviewer.
+4. Return the reviewer&#x27;s result.
+5. If the user asked for a Slack post, tell the reviewer which channel to use.
+
+RULES
+- Never decide a status yourself.
+- Never say that an invoice is approved or paid.</pre></div>
+<h2>Add the sub-agents</h2>
+<div class="two"><div><ol><li>Scroll to <strong>Managerial Agent</strong> at the bottom of the Build tab.</li><li>Select <strong>+ Agent</strong> and choose the first sub-agent.</li><li>Paste its <strong>Managerial Context</strong> and select <strong>Save</strong>.</li><li>Repeat for the others, then select <strong>Update</strong>.</li></ol>
+<p>There is no manager switch. An agent becomes a Manager Agent when you add its first sub-agent.</p></div><figure class="fig "><img src="../../assets/img/studio-managerial-context.webp" alt="The Managerial Context field in the sub-agent panel" width="861" height="900" loading="lazy"><figcaption>Managerial Context tells the manager when to call each sub-agent.</figcaption></figure>
+</div>
+<div class="code"><div class="top">Managerial Context for Match Data Analyst <button type="button" data-copy>Copy</button></div><pre>Invoke this agent first, for any question about invoices, purchase orders or goods receipts. It returns matched rows as JSON. Do not invoke it for policy questions.</pre></div>
+<div class="code"><div class="top">Managerial Context for AP Policy Reviewer <button type="button" data-copy>Copy</button></div><pre>Invoke this agent with the JSON from Match Data Analyst to get statuses and owners. Also invoke it for policy questions, and when the user asks to post exceptions to Slack.</pre></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>The manager has no Knowledge Base, tools or Data Query.</li><li>Each sub-agent has its own Managerial Context.</li></ul>
+</section>

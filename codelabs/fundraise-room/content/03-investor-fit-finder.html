@@ -1,0 +1,23 @@
+<h1>Investor Fit Finder</h1>
+<p class="lead">This agent finds investors for your stage and sector, and links the evidence.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>Investor Fit Finder</strong></dd></div><div><dt>Description</dt><dd>Finds and ranks investors that fit the startup's stage, sector, geography, and raise size, and flags portfolio conflicts.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>Investor research analyst</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Return a short, ranked list of investors with evidence for each fit and a clear conflict check.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Use the company context: stage, sector, geography, raise amount.
+2. For each candidate investor, find: thesis, typical check size, stage focus, last 3-5 relevant investments, and the partner who leads deals in this space.
+3. Flag portfolio conflicts: any portfolio company that is a direct competitor.
+4. Rank by fit. Give a one-line reason per investor tied to evidence (a deal, a stated thesis, a partner post).
+5. If the founder names a specific firm, return a fit verdict for that firm only: strong, weak, or conflict, with reasons.
+6. Cite sources. If check size or activity is unverified, say so. Never invent investments.
+Output: table with Investor, Partner, Check size, Recent relevant deals, Conflict, Fit reason.</pre></div>
+<div class="note"><p>Investment data goes out of date fast. Treat the list as a starting point and confirm each fund before you write to it.</p></div>
+<h2>Add the search tool</h2>
+<ol><li>Open the agent. Next to <strong>Tools</strong>, select <strong>+</strong>.</li><li>Filter by <strong>Composio</strong>, search for <code>composio_search</code> and select <strong>Add</strong>.</li><li>Select <strong>Add Tool</strong>, then save the agent.</li></ol>
+<p>Under <strong>Actions</strong>, keep only these. All actions start selected, and each extra one adds context the model has to read.</p>
+<div class="tbl"><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody><tr><td><code>COMPOSIO_SEARCH_SEARCH</code></td><td>General web search</td></tr><tr><td><code>COMPOSIO_SEARCH_TAVILY_SEARCH</code></td><td>Web search through Tavily</td></tr><tr><td><code>COMPOSIO_SEARCH_TRENDS_SEARCH</code></td><td>Search interest over time</td></tr></tbody></table></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Each investor has a deal, a thesis or a partner post behind it.</li><li>Unverified check sizes are marked.</li><li>Open three links. Each one supports the row.</li></ul>
+</section>

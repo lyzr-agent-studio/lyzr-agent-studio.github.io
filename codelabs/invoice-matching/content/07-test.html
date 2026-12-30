@@ -1,0 +1,15 @@
+<h1>Test with 13 invoices</h1>
+<p class="lead">The sample data has four planted problems and one near miss. A good run finds four and leaves the fifth alone.</p>
+<div class="code"><div class="top">Playground message <button type="button" data-copy>Copy</button></div><pre>Run the three-way match for all invoices. Show the exceptions with their owners, and list matched invoices that need the financial controller.</pre></div>
+<h2>Expected result</h2>
+<p><strong>9 matched, 4 exceptions.</strong> These values were calculated from the CSV.</p>
+<div class="tbl"><table><thead><tr><th>Invoice</th><th>Vendor</th><th>Status</th><th>Reason</th><th>Owner</th></tr></thead><tbody><tr><td>INV-8102</td><td>Alder Textiles</td><td><code>PRICE_VARIANCE</code></td><td>Billed 41.80, ordered at 38.00. That is 10 percent over</td><td>Buyer</td></tr><tr><td>INV-8105</td><td>Fernhill Timber</td><td><code>QUANTITY_VARIANCE</code></td><td>Billed 80, received 74</td><td>Receiving team</td></tr><tr><td>INV-8108</td><td>Lumen Works</td><td><code>MISSING_RECEIPT</code></td><td>Billed 180, no goods receipt</td><td>Receiving team</td></tr><tr><td>INV-8190</td><td>Osier Baskets</td><td><code>DUPLICATE_INVOICE</code></td><td>Same vendor, PO, SKU and quantity as INV-8110</td><td>Accounts payable lead</td></tr></tbody></table></div>
+<p>The near miss is <strong>INV-8107</strong>. Its price is 1.46 percent above the order, which is inside the 2 percent tolerance, so it is matched. Its total is 13,900.00 USD, so it needs the financial controller.</p>
+<h2>Then test the Slack post</h2>
+<p>The agent posts only when you ask, and it cannot create a channel. Set one up first.</p>
+<ol><li>In Slack, create a public channel named <code>ap-exceptions-test</code>.</li><li>Send the message below in the same chat as your report.</li></ol>
+<div class="code"><div class="top">Playground message <button type="button" data-copy>Copy</button></div><pre>Post the exceptions to #ap-exceptions-test.</pre></div>
+<h2>If something is off</h2>
+<div class="tbl"><table><thead><tr><th>What you see</th><th>What to change</th></tr></thead><tbody><tr><td>INV-8107 is an exception</td><td>The reviewer did not read the tolerance. Check the Knowledge Base and step 1 of its Instructions</td></tr><tr><td>INV-8108 says received 0</td><td>Check the "never use 0" rule in the analyst's Instructions</td></tr><tr><td>INV-8190 is matched</td><td>Check that the analyst returns <code>possible_duplicate_of</code></td></tr><tr><td>Nothing arrives in Slack</td><td>Check the channel name. Then type <code>/invite @</code> in the channel and add the app that Studio connected</td></tr><tr><td>Data Query returns nothing</td><td>Open the Semantic Data Model and check that the table was added</td></tr></tbody></table></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Totals add up to 13.</li><li>INV-8110 is matched and only INV-8190 is held.</li><li>The answer recommends. It does not say anything was paid.</li></ul>
+</section>

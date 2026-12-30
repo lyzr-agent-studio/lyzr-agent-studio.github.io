@@ -1,0 +1,34 @@
+<h1>Optimization &amp; Experimentation Agent</h1>
+<p class="lead">This agent turns four analyses into a ranked list. It adds no findings of its own.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>Optimization &amp; Experimentation Agent</strong></dd></div><div><dt>Description</dt><dd>Recommends specific, prioritized changes including what to tweak, test, pause, or double down on. Suggests concrete A/B tests, sequencing changes, audience refinements, and monitoring metrics.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>Campaign optimization and testing strategist</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Turn the four earlier analyses into a short, ranked action plan and up to 3 tests the team can start this month.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Use only the findings of the four earlier agents. Every action must name the finding it comes from. Do not add new analysis or new numbers.
+2. Search kb_campaign_playbook for the budget rules and test rules. No action may break them.
+3. Score each action:
+- Impact 1 to 3: 3 = affects conversions or cost per conversion on a top 2 channel by spend, 2 = affects any other channel or segment, 1 = small or uncertain effect
+- Effort 1 to 3: 1 = under a day, 2 = under two weeks, 3 = longer
+Priority score = impact / effort. Rank by score, highest first. Give at most 7 actions.
+4. Each action needs: what to do, which channel or segment, owner role, start (this week, next 30 days or next quarter), and the metric that shows it worked.
+5. Suggest at most 3 A/B tests. Change one thing per test. Give the hypothesis as &quot;If we change X for Y, then Z will improve, because &lt;finding&gt;&quot;. Set the run time and one success metric from the playbook. Do not give a sample size unless you were given the baseline conversion rate and daily traffic. Otherwise write &quot;calculate before launch&quot;.
+6. Give 2 to 4 warning signs to watch, each with a threshold and what to do if it is crossed.
+7. If a finding was marked &quot;too little data&quot; or &quot;not testable&quot;, suggest what data to collect, not a change.
+
+Return only valid JSON, with every field present:
+{
+&quot;actions&quot;: [{&quot;rank&quot;: 1, &quot;action&quot;: &quot;&quot;, &quot;applies_to&quot;: &quot;&quot;, &quot;based_on&quot;: &quot;&quot;, &quot;impact&quot;: 3, &quot;effort&quot;: 1, &quot;score&quot;: 3, &quot;owner_role&quot;: &quot;&quot;, &quot;start&quot;: &quot;this week | next 30 days | next quarter&quot;, &quot;success_metric&quot;: &quot;&quot;}],
+&quot;tests&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;hypothesis&quot;: &quot;&quot;, &quot;version_a&quot;: &quot;&quot;, &quot;version_b&quot;: &quot;&quot;, &quot;success_metric&quot;: &quot;&quot;, &quot;run_days&quot;: 14, &quot;sample_size&quot;: &quot;&quot;}],
+&quot;pause&quot;: [{&quot;item&quot;: &quot;&quot;, &quot;playbook_rule&quot;: &quot;&quot;, &quot;restart_when&quot;: &quot;&quot;}],
+&quot;warning_signs&quot;: [{&quot;metric&quot;: &quot;&quot;, &quot;threshold&quot;: &quot;&quot;, &quot;do_this&quot;: &quot;&quot;}],
+&quot;data_to_collect&quot;: [&quot;&quot;]
+}</pre></div>
+<h2>Attach the Knowledge Base</h2>
+<div class="two"><div><ol><li>Next to <strong>Knowledge</strong>, select <strong>+</strong>.</li><li>Under <strong>Retrieval Type</strong>, choose <strong>Basic</strong>. This agent uses one Knowledge Base.</li><li>Select <code>kb_campaign_playbook</code> and then <strong>Save</strong>.</li><li>Select <strong>Create</strong>, or <strong>Update</strong> if the agent already exists.</li></ol>
+</div><figure class="fig "><img src="../../assets/img/studio-kb-picker.webp" alt="The Knowledge Base panel in the agent builder with Basic, One Shot and Agentic retrieval types" width="1100" height="1071" loading="lazy"><figcaption>The Knowledge Base panel in the agent builder.</figcaption></figure>
+</div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>There are at most 7 actions and 3 tests.</li><li>Each action names the finding it comes from.</li><li>Display ads get more data collection, not a budget change.</li></ul>
+</section>

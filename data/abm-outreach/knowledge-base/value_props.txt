@@ -1,0 +1,13 @@
+Brightdock: value props (sample data)
+
+Product
+Brightdock is dock scheduling software for warehouses. Carriers book their own unloading slots, and the yard team sees every arrival on one screen.
+
+For operations leaders
+Fewer trucks waiting at the gate. Slots spread arrivals across the day, so the team plans labour before the shift starts.
+
+For IT leaders
+A REST API and prebuilt connectors for SAP and Oracle. Most sites go live without changes to the warehouse system.
+
+For finance leaders
+Fewer late-unloading fees from carriers. Every arrival and departure has a time stamp, so disputes are easy to check.

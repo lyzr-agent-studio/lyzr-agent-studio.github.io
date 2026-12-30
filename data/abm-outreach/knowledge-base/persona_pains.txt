@@ -1,0 +1,10 @@
+Brightdock: persona pains (sample data)
+
+VP of Operations
+Trucks arrive in the same two hours, so the dock is overloaded and then idle. Overtime is hard to predict.
+
+IT Director
+Every new tool needs an integration project. The team is wary of systems that change the warehouse software.
+
+Finance Director
+Carrier fees arrive weeks later with no record to check them against.

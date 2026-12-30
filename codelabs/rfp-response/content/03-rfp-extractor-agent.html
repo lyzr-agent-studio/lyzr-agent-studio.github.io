@@ -1,0 +1,24 @@
+<h1>RFP Extractor Agent</h1>
+<p class="lead">This agent reads the buyer documents and lists every question. It answers nothing.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>RFP Extractor Agent</strong></dd></div><div><dt>Description</dt><dd>Reads the buyer's RFP documents and extracts every question and requirement.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>RFP Analyst with expertise in writing RFP and analyzing the RFP format</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>A complete, structured list of everything the vendor must answer or provide, with nothing missed</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Use only the attached KB (kb_rfp). It contains the buyer&#x27;s documents, not vendor facts.
+2. Work section by section using the RFP&#x27;s table of contents and section headings. Then search the annexures and the HECVAT separately.
+3. Capture: questions, mandatory requirements, minimum qualifications, required forms, and implementation-plan items.
+4. Output one JSON object per item:
+{id, source_doc, section, question, type: yes_no | narrative | form | document, word_limit, mandatory: true/false}
+5. Use the RFP&#x27;s own numbering for id where it exists (e.g., &quot;1.2.4&quot;, &quot;HECVAT-APPL-01&quot;).
+6. List separately: submission deadline, submission method, file format rules.
+7. Do not answer, summarize or merge questions. If text is unclear, keep it verbatim and add &quot;unclear&quot;: true.</pre></div>
+<div class="note"><p>Rule 7 matters most. A merged or shortened question is how a bid misses a requirement.</p></div>
+<h2>Attach the Knowledge Base</h2>
+<div class="two"><div><ol><li>Next to <strong>Knowledge</strong>, select <strong>+</strong>.</li><li>Under <strong>Retrieval Type</strong>, choose <strong>Basic</strong>. This agent uses one Knowledge Base.</li><li>Select <code>kb_rfp</code> and then <strong>Save</strong>.</li><li>Select <strong>Create</strong>, or <strong>Update</strong> if the agent already exists.</li></ol>
+</div><figure class="fig "><img src="../../assets/img/studio-kb-picker.webp" alt="The Knowledge Base panel in the agent builder with Basic, One Shot and Agentic retrieval types" width="1100" height="1071" loading="lazy"><figcaption>The Knowledge Base panel in the agent builder.</figcaption></figure>
+</div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Ask it to list every item. You get 14: 10 from the RFP and 4 security questions.</li><li>The deadline, upload method and file rules are listed apart from the questions.</li><li>Item 5.1 has the type <code>form</code>.</li></ul>
+</section>

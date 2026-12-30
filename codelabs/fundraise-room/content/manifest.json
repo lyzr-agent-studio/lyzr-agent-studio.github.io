@@ -1,0 +1,38 @@
+{
+  "title": "Fundraise Room Manager",
+  "progressKey": "cobuild-fundraise-room",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-knowledge-base.html",
+      "title": "Knowledge Base"
+    },
+    {
+      "file": "03-investor-fit-finder.html",
+      "title": "Investor Fit Finder"
+    },
+    {
+      "file": "04-deck-critic.html",
+      "title": "Deck Critic"
+    },
+    {
+      "file": "05-moat-analyst.html",
+      "title": "Moat Analyst"
+    },
+    {
+      "file": "06-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "07-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "08-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

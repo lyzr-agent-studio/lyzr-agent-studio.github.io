@@ -1,0 +1,13 @@
+Corwen Home Goods: approval and escalation rules
+
+Who resolves each exception
+PRICE_VARIANCE goes to the buyer who raised the purchase order. QUANTITY_VARIANCE and MISSING_RECEIPT go to the receiving team. DUPLICATE_INVOICE goes to the accounts payable lead.
+
+Approval limits
+Matched invoices up to 10,000 USD are approved by an accounts payable specialist. Matched invoices above 10,000 USD need approval from the financial controller.
+
+Response times
+Exceptions are acknowledged within 1 business day and resolved within 5 business days. After 5 business days, the exception is escalated to the financial controller.
+
+Vendor contact
+Accounts payable contacts the vendor only after the internal owner has confirmed the exception. Ask for a credit note when goods were short, and for a corrected invoice when the price was wrong.

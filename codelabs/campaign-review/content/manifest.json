@@ -1,0 +1,46 @@
+{
+  "title": "Campaign Analysis Orchestrator",
+  "progressKey": "cobuild-campaign-review",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-knowledge-base.html",
+      "title": "Knowledge Base"
+    },
+    {
+      "file": "03-campaign-performance-review-agent.html",
+      "title": "Campaign Performance Review"
+    },
+    {
+      "file": "04-audience-persona-response-agent.html",
+      "title": "Audience & Persona Response"
+    },
+    {
+      "file": "05-channel-effectiveness-agent.html",
+      "title": "Channel Effectiveness"
+    },
+    {
+      "file": "06-messaging-content-effectiveness-agent.html",
+      "title": "Messaging & Content"
+    },
+    {
+      "file": "07-optimization-experimentation-agent.html",
+      "title": "Optimization & Experimentation"
+    },
+    {
+      "file": "08-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "09-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "10-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

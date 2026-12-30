@@ -1,0 +1,10 @@
+<h1>Prepare for your next investor meeting</h1>
+<p class="lead">Build four agents that answer three questions: who to pitch, what is weak in the deck, and why nobody can copy you.</p>
+<div class="arch"><div class="mgr"><strong>Fundraise Room Manager</strong><small>Routes each question</small></div><div class="stem"></div><div class="subs" style="--n:3"><div class="sub"><div class="box"><strong>Investor Fit Finder</strong><small>Ranks investors with evidence</small><ul><li class="t">Tool: composio_search</li></ul></div></div><div class="sub"><div class="box"><strong>Deck Critic</strong><small>Finds the top 5 deck problems</small><ul><li class="k">Knowledge Base: seed_slides</li></ul></div></div><div class="sub"><div class="box"><strong>Moat Analyst</strong><small>Tests each defensibility claim</small><ul><li class="t">Tool: Tavily</li></ul></div></div></div></div>
+<p>This manager does not run every agent each time. It sends a simple question to one specialist and chains them only when the question needs it.</p>
+<h2>What you need</h2>
+<ul><li>A <a href="https://studio.lyzr.ai">Lyzr Agent Studio</a> account.</li><li>A <a href="https://app.tavily.com">Tavily</a> API key for web research.</li><li>The sample deck below.</li></ul>
+<h2>Sample file</h2>
+<ul class="files"><li><code>bahikhata_ai_seed_deck_sample.pdf</code><span>A 10 slide seed deck with planted problems</span><a href="../../data/fundraise-room/knowledge-base/bahikhata_ai_seed_deck_sample.pdf" download>Download</a></li></ul>
+<h2>Where the prompts come from</h2>
+<p>The Role, Goal, Instructions and Managerial Context are copied from the agents we run in Lyzr Agent Studio. No prompt was changed. This tutorial uses Tavily for the Moat Analyst and an OpenAI model for every agent. The sample files are made up for this tutorial.</p>

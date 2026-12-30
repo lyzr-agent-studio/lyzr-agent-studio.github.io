@@ -1,0 +1,38 @@
+{
+  "title": "Invoice Matching Agent",
+  "progressKey": "cobuild-invoice-matching",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-semantic-model.html",
+      "title": "Semantic Data Model"
+    },
+    {
+      "file": "03-knowledge-base.html",
+      "title": "Knowledge Base"
+    },
+    {
+      "file": "04-match-data-analyst.html",
+      "title": "Match Data Analyst"
+    },
+    {
+      "file": "05-policy-reviewer.html",
+      "title": "Policy Reviewer"
+    },
+    {
+      "file": "06-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "07-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "08-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

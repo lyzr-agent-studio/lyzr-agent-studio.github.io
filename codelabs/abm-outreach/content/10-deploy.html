@@ -1,0 +1,36 @@
+<h1>Deploy and next steps</h1>
+<p class="lead"><strong>ABM Campaign Orchestrator</strong> is ready for your own apps. Call it with the Agent API, or let other agents call it through A2A.</p>
+<h2>Agent API</h2>
+<p>Open the <strong>Deploy</strong> tab of the manager to copy its agent ID. To copy your key, open the user menu at the bottom of the sidebar and go to <strong>Settings &gt; Credentials</strong>.</p>
+<div class="code"><div class="top">cURL <button type="button" data-copy>Copy</button></div><pre>curl -X POST &#x27;https://agent-prod.studio.lyzr.ai/v3/inference/chat/&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -H &#x27;x-api-key: &lt;YOUR_API_KEY&gt;&#x27; \
+  -d &#x27;{
+  &quot;user_id&quot;: &quot;demo-user&quot;,
+  &quot;agent_id&quot;: &quot;&lt;YOUR_MANAGER_AGENT_ID&gt;&quot;,
+  &quot;session_id&quot;: &quot;abm-campaign-1&quot;,
+  &quot;message&quot;: &quot;Plan an ABM campaign for Brightdock, dock scheduling software for warehouses.\nTarget accounts:\n- &lt;company name, website&gt;\n- &lt;company name, website&gt;\n- &lt;company name, website&gt;\nObjective: book discovery calls with warehouse operators.\nPersonas: VP of Operations, IT Director.\nTone: direct.&quot;
+}&#x27;</pre></div>
+<div class="code"><div class="top">Python <button type="button" data-copy>Copy</button></div><pre>import os, requests
+
+response = requests.post(
+    &quot;https://agent-prod.studio.lyzr.ai/v3/inference/chat/&quot;,
+    headers={&quot;x-api-key&quot;: os.environ[&quot;LYZR_API_KEY&quot;]},
+    json={
+        &quot;user_id&quot;: &quot;demo-user&quot;,
+        &quot;agent_id&quot;: &quot;&lt;YOUR_MANAGER_AGENT_ID&gt;&quot;,
+        &quot;session_id&quot;: &quot;abm-campaign-1&quot;,
+        &quot;message&quot;: &quot;Plan an ABM campaign for Brightdock, dock scheduling software for warehouses.\nTarget accounts:\n- &lt;company name, website&gt;\n- &lt;company name, website&gt;\n- &lt;company name, website&gt;\nObjective: book discovery calls with warehouse operators.\nPersonas: VP of Operations, IT Director.\nTone: direct.&quot;,
+    },
+    timeout=300,
+)
+response.raise_for_status()
+print(response.json()[&quot;response&quot;])</pre></div>
+<div class="note warn"><p>Keep the API key on your server. Never put it in a web page, a mobile app or a repository.</p></div>
+<h2>Agent-to-Agent (A2A)</h2>
+<p>Other agent platforms can find and call the same agent at these addresses.</p>
+<dl class="spec"><div><dt>Agent card</dt><dd><code>https://agent-prod.studio.lyzr.ai/v3/a2a/serve/&lt;AGENT_ID&gt;/.well-known/agent-card.json</code></dd></div><div><dt>Endpoint</dt><dd><code>https://agent-prod.studio.lyzr.ai/v3/a2a/serve/&lt;AGENT_ID&gt;</code></dd></div><div><dt>Method</dt><dd><code>message/send</code> (JSON-RPC)</dd></div></dl>
+<h2>What you built</h2>
+<ul><li>A research agent that links every fact.</li><li>A scoring step you can check by hand.</li><li>Writers that use only approved claims.</li></ul>
+<h2>Where to take it next</h2>
+<ul><li>Replace the five Brightdock files with your own.</li><li>Change the score weights in Account Segmentation Agent to match your market.</li><li>Keep the review step when you connect an email tool.</li></ul>

@@ -1,0 +1,38 @@
+{
+  "title": "RFP Vendor Agent",
+  "progressKey": "cobuild-rfp-response",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-knowledge-bases.html",
+      "title": "Knowledge Bases"
+    },
+    {
+      "file": "03-rfp-extractor-agent.html",
+      "title": "RFP Extractor Agent"
+    },
+    {
+      "file": "04-rfp-responder.html",
+      "title": "RFP Responder"
+    },
+    {
+      "file": "05-rfp-reviewer.html",
+      "title": "RFP Reviewer"
+    },
+    {
+      "file": "06-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "07-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "08-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

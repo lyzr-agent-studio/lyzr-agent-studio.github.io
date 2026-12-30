@@ -1,0 +1,30 @@
+<h1>Managerial Agent: RFP Vendor Agent</h1>
+<p class="lead">This agent routes the work. It has no Knowledge Base and no tools, so the specialists do the work.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>RFP Vendor Agent</strong></dd></div><div><dt>Description</dt><dd>Orchestrates the RFP response for Lyzr by routing work between the Extractor, Responder and Reviewer.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div><div><dt>Knowledge and Tools</dt><dd>None</dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>Bid Manager. You coordinate; you never write answers yourself.</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Every question in the RFP is answered, reviewed, and returned in one consolidated list.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Call the @RFP Extractor Agent to get every question and requirement.
+2. Send questions to the @RFP Responder in batches of 10 until all are answered.
+3. Send each answer to the @RFP Reviewer . On FAIL, return it to the Responder once with the fix.
+4. Run the full process without asking the user questions.
+5. Generate one PDF named &quot;Lyzr_Technical_Proposal_NBU-2026-014.pdf&quot; with:
+- Transmittal letter (executive summary, no pricing)
+- Table of contents
+- Sections in the RFP&#x27;s order, using its section numbers
+- Each question followed by its answer and sources
+- Appendix: open items marked NEEDS_SME
+6. Return the PDF and a one-line summary: total questions, answered, NEEDS_SME.</pre></div>
+<h2>Add the sub-agents</h2>
+<div class="two"><div><ol><li>Scroll to <strong>Managerial Agent</strong> at the bottom of the Build tab.</li><li>Select <strong>+ Agent</strong> and choose the first sub-agent.</li><li>Paste its <strong>Managerial Context</strong> and select <strong>Save</strong>.</li><li>Repeat for the others, then select <strong>Update</strong>.</li></ol>
+<p>There is no manager switch. An agent becomes a Manager Agent when you add its first sub-agent.</p></div><figure class="fig "><img src="../../assets/img/studio-managerial-context.webp" alt="The Managerial Context field in the sub-agent panel" width="861" height="900" loading="lazy"><figcaption>Managerial Context tells the manager when to call each sub-agent.</figcaption></figure>
+</div>
+<div class="code"><div class="top">Managerial Context for RFP Extractor Agent <button type="button" data-copy>Copy</button></div><pre>Call it first with the RFP request. It reads kb_rfp and returns every question as JSON with id, section, type, word limit and mandatory flag.</pre></div>
+<div class="code"><div class="top">Managerial Context for RFP Responder <button type="button" data-copy>Copy</button></div><pre>Call it once per extracted question, passing the id, question, type and word limit. It returns a detailed, cited answer from kb_vendor, or NEEDS_SME.</pre></div>
+<div class="code"><div class="top">Managerial Context for RFP Reviewer <button type="button" data-copy>Copy</button></div><pre>Call it after each Responder answer, passing the question, answer and sources. It returns PASS/FAIL with a fix. On FAIL, send the fix back to the Responder once.</pre></div>
+<div class="note"><p>Step 5 asks for a PDF. If your run returns text without a file, ask for the same document in Markdown and export it yourself.</p></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>All three sub-agents have a Managerial Context.</li><li>The sub-agent names match the names in the Instructions.</li></ul>
+</section>

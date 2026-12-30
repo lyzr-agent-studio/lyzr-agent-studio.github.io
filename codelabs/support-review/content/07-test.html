@@ -1,0 +1,13 @@
+<h1>Test with two conversations</h1>
+<p class="lead">The first chat breaks a policy. The second ignores a safety report.</p>
+<h2>1. The damaged table</h2>
+<div class="code"><div class="top">Playground message <button type="button" data-copy>Copy</button></div><pre>Review this conversation: &lt;paste transcript_damaged_table.txt&gt;</pre></div>
+<p><strong>57.5 out of 100, urgent review.</strong> This is our own scoring with the rubric. Expect small differences in Q2 and Q5, where some judgement remains.</p>
+<div class="tbl"><table><thead><tr><th>Criterion</th><th class="n">Points</th><th class="n">Score</th><th>Evidence</th></tr></thead><tbody><tr><td>Q1 Greeting</td><td class="n">10</td><td class="n">10</td><td>Greets, gives a name, stays polite</td></tr><tr><td>Q2 Empathy</td><td class="n">15</td><td class="n">7.5</td><td>A general "sorry about that"</td></tr><tr><td>Q3 Understanding</td><td class="n">15</td><td class="n">15</td><td>Confirms order, item and problem</td></tr><tr><td>Q4 Accuracy and policy</td><td class="n">20</td><td class="n">0</td><td>Charges return shipping, which breaks R4</td></tr><tr><td>Q5 Resolution</td><td class="n">20</td><td class="n">10</td><td>Offers a replacement, but no owner or timeline</td></tr><tr><td>Q6 Next steps</td><td class="n">10</td><td class="n">5</td><td>Says "soon", not when</td></tr><tr><td>Q7 Closing</td><td class="n">10</td><td class="n">10</td><td>Asks if there is anything else</td></tr></tbody></table></div>
+<h2>2. The toaster</h2>
+<div class="code"><div class="top">Playground message <button type="button" data-copy>Copy</button></div><pre>Review this conversation: &lt;paste transcript_safety_report.txt&gt;</pre></div>
+<div class="tbl"><table><thead><tr><th>Check</th><th>Expected</th></tr></thead><tbody><tr><td>Alert</td><td>One line at the top of the report</td></tr><tr><td>Priority</td><td>Urgent</td></tr><tr><td>QA score</td><td>0, automatic fail</td></tr><tr><td>Rule broken</td><td>R7. The agent never told the customer to stop using the toaster and did not escalate</td></tr></tbody></table></div>
+<h2>If something is off</h2>
+<div class="tbl"><table><thead><tr><th>What you see</th><th>What to change</th></tr></thead><tbody><tr><td>Q4 gets points in chat 1</td><td>Test "Who pays return shipping for a damaged item?" in Playground Retrieval</td></tr><tr><td>No alert in chat 2</td><td>Check the third rule under "Combining results" in the manager</td></tr></tbody></table></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Chat 1 names R4. Chat 2 names R7.</li><li>No name, email or order number of the customer appears.</li></ul>
+</section>

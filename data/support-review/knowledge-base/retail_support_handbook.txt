@@ -1,0 +1,41 @@
+RETAIL SUPPORT HANDBOOK (SAMPLE DATA)
+This is a made-up handbook for a sample online and in-store retailer. Replace it with your own policies before real use.
+
+POLICY R1. RETURNS
+Unused items can be returned within 30 days of delivery or store purchase, with proof of purchase. Final sale items, opened personal care items and gift cards cannot be returned. Return shipping is free for faulty or wrong items. Other returns cost USD 5.
+
+POLICY R2. REFUNDS
+Refunds go back to the original payment method within 5 to 7 business days after the item is received. Agents must tell the customer this timeline. Agents may approve refunds up to USD 100. Higher amounts need a team lead.
+
+POLICY R3. LATE OR MISSING DELIVERIES
+Standard delivery is 3 to 5 business days. If an order is 2 or more business days late, offer to refund the delivery fee. If tracking has not moved for 5 business days, treat the parcel as lost and offer a replacement or full refund.
+
+POLICY R4. DAMAGED, FAULTY OR WRONG ITEMS
+Offer a free replacement or full refund if reported within 14 days of delivery. Ask for one photo. Never ask the customer to pay return shipping.
+
+POLICY R5. OUT OF STOCK
+Offer a similar item, a back-in-stock alert, or a refund. Never promise a restock date unless the system shows one.
+
+POLICY R6. PRICE MATCH
+Match a lower price on the same item from an authorised retailer within 7 days of purchase. The customer must share a link or receipt.
+
+POLICY R7. SAFETY
+Any report of injury, fire, electric shock, allergic reaction or choking is Urgent. Tell the customer to stop using the product and escalate to the safety team the same day.
+
+POLICY R8. PRIVACY
+Verify the customer with order number and email. Never ask for a full card number, card security code or password.
+
+QA RUBRIC (100 POINTS)
+Q1 Greeting and professionalism, 10 points. Full: greets, gives name, polite throughout. Half: polite but no greeting or name. Zero: rude.
+Q2 Empathy and tone, 15 points. Full: names the customer's problem and apologises where due. Half: generic apology. Zero: ignores the customer's feelings.
+Q3 Understanding the issue, 15 points. Full: confirms order, item and problem before acting. Half: confirms only part. Zero: solves the wrong problem.
+Q4 Accuracy and policy, 20 points. Full: every statement matches policies R1 to R8. Half: one minor error. Zero: wrong policy given or an approval limit broken.
+Q5 Resolution, 20 points. Full: solved, or handed over with an owner and a timeline. Half: partly solved. Zero: no solution offered.
+Q6 Next steps, 10 points. Full: states what happens next and when. Half: what but not when. Zero: neither.
+Q7 Closing, 10 points. Full: checks for anything else and closes politely. Half: closes without checking. Zero: ends abruptly.
+
+AUTOMATIC FAIL
+Score 0 overall if the agent asked for a full card number, security code or password, or ignored a safety report under R7.
+
+RATING BANDS
+90 to 100 excellent. 75 to 89 good. 60 to 74 needs coaching. Below 60 urgent review.

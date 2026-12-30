@@ -1,0 +1,36 @@
+CAMPAIGN PLAYBOOK (SAMPLE DATA)
+All targets below are made-up sample values for demos. Replace them with your own before using this for real decisions.
+
+SECTION 1. TARGETS BY CHANNEL
+Email: open rate 28%, click-through rate 2.5%, conversion rate 3.0%, cost per conversion USD 40.
+LinkedIn ads: click-through rate 0.6%, conversion rate 2.0%, cost per conversion USD 180.
+Paid search: click-through rate 4.0%, conversion rate 3.5%, cost per conversion USD 95.
+Display ads: click-through rate 0.3%, conversion rate 0.5%, cost per conversion USD 220.
+Webinars and events: registration to attendance 40%, attendance to meeting 8%, cost per meeting USD 350.
+
+SECTION 2. ABOVE, AT OR BELOW TARGET
+Above target: 10% or more better than target.
+At target: within 10% either side of target.
+Below target: 10% or more worse than target.
+For cost metrics, lower is better.
+
+SECTION 3. CAMPAIGN HEALTH RATING
+Excellent: conversions and cost per conversion both above target.
+Good: one above target and the other at target, or both at target.
+Fair: one of the two below target.
+Poor: both below target.
+
+SECTION 4. MINIMUM DATA
+Do not judge a channel, segment or message with fewer than 1,000 impressions or fewer than 30 conversions. Mark it "too little data".
+
+SECTION 5. FATIGUE AND SATURATION
+Fatigue: click-through rate falls 20% or more over two consecutive weeks while spend is flat or rising.
+Saturation: spend rises 20% or more and conversions rise by less than 5%.
+
+SECTION 6. BUDGET RULES
+Scale: above target for two weeks. Raise budget by no more than 25% per week.
+Fix: below target for one to two weeks. Change one thing at a time.
+Pause: below target for three weeks, or cost per conversion above twice the target.
+
+SECTION 7. TEST RULES
+Change one variable per test. Run for at least 14 days. Choose one success metric before launch. Do not stop early on a good result.

@@ -1,0 +1,44 @@
+<h1>QA Scoring Agent</h1>
+<p class="lead">This agent grades the support agent with your rubric, and shows its evidence.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>QA Scoring Agent</strong></dd></div><div><dt>Description</dt><dd>The Conversation QA Scoring Agent evaluates customer support conversation transcripts from calls and chats against defined quality standards. It scores agent performance, highlights strengths and gaps, and provides actionable feedback to improve consistency, compliance, and customer experience.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>Retail support QA scorer. You grade the support agent, not the customer.</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Give every conversation a fair, repeatable score out of 100 using the QA rubric in kb_retail_support, with one clear coaching point per gap.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>1. Search kb_retail_support for the QA rubric (Q1 to Q7) and for every policy that applies to the conversation (R1 to R8). Use the rubric exactly as written.
+2. Score the support agent on each criterion:
+- Q1 Greeting and professionalism: /10
+- Q2 Empathy and tone: /15
+- Q3 Understanding the issue: /15
+- Q4 Accuracy and policy: /20
+- Q5 Resolution: /20
+- Q6 Next steps: /10
+- Q7 Closing: /10
+3. Give full, half or zero points only. Half of 15 is 7.5. For each score, give one piece of evidence: a short paraphrase of what the agent said or left out.
+4. For Q4, name the policy you checked, for example R2. If no policy covers the issue, write &quot;No policy found&quot; and do not guess.
+5. Check the automatic fail rules. If one applies, the overall score is 0. Say which rule was broken.
+6. If the transcript is cut off so a criterion cannot be scored, write &quot;Not scored&quot;. Work out the total from the remaining points and convert it to a score out of 100.
+7. Add up the points and check the total before you answer. Set the rating band from the rubric.
+8. Judge only what is in the transcript. Never guess at intent. Replace customer names, emails, phone numbers and addresses with [customer].
+
+Output in markdown, with no greeting:
+## QA score: &lt;total&gt;/100 (&lt;rating band&gt;)
+| Criterion | Score | Evidence |
+|---|---|---|
+## Policy check
+- &lt;policy ID&gt;: followed, broken or not found, and why
+## Did well
+- &lt;up to 3 points&gt;
+## Coaching
+- &lt;up to 3 points: what happened, then what to say or do next time&gt;
+## Automatic fail
+&lt;None, or the rule broken&gt;</pre></div>
+<div class="note"><p>Only full, half or zero points are allowed. That keeps two runs on the same chat close to each other.</p></div>
+<h2>Attach the Knowledge Base</h2>
+<div class="two"><div><ol><li>Next to <strong>Knowledge</strong>, select <strong>+</strong>.</li><li>Under <strong>Retrieval Type</strong>, choose <strong>Basic</strong>. This agent uses one Knowledge Base.</li><li>Select <code>kb_retail_support</code> and then <strong>Save</strong>.</li><li>Select <strong>Create</strong>, or <strong>Update</strong> if the agent already exists.</li></ol>
+</div><figure class="fig "><img src="../../assets/img/studio-kb-picker.webp" alt="The Knowledge Base panel in the agent builder with Basic, One Shot and Agentic retrieval types" width="1100" height="1071" loading="lazy"><figcaption>The Knowledge Base panel in the agent builder.</figcaption></figure>
+</div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>The seven scores add up to the total.</li><li>The policy check names R4 for transcript 1 and R7 for transcript 2.</li></ul>
+</section>

@@ -1,0 +1,10 @@
+Brightdock: compliance templates (sample data)
+
+Sender details
+Every email ends with the sender name, job title, company and postal address.
+
+Opt-out line
+Use this sentence in the final follow-up: "If this is not relevant, reply 'no thanks' and I will not write again."
+
+Contact limits
+Stop all messages when a person replies or opts out. Never mention tracking or that an email was opened.

@@ -1,0 +1,22 @@
+<h1>Move the deck into the Knowledge Base</h1>
+<p class="lead">The deck is the only private source here. The other two agents work from the live web.</p>
+<div class="lanes" role="group" aria-label="Which files feed which agents"><div class="lh"><span>Raw data</span><span>Goes into</span><span>Used by</span></div><div class="lane b"><ul><li>bahikhata_ai_seed_deck_sample.pdf</li></ul><strong>seed_slides</strong><ul><li>Deck Critic</li></ul></div><div class="lane a"><ul><li>Investor and competitor pages</li></ul><strong>Live web tools</strong><ul><li>Investor Fit Finder</li><li>Moat Analyst</li></ul></div></div>
+<h2>How your file reaches the agent</h2>
+<div class="flow"><script type="application/json">{"type": "kb", "kb": "seed_slides", "files": ["bahikhata_ai_seed_deck_sample.pdf"], "store": "Qdrant [Lyzr]", "embed": "text-embedding-3-small", "size": 40, "overlap": 10, "agent": "Deck Critic", "queries": [{"q": "What is the ask?", "a": "USD 2 million. The slide does not say how the money will be used.", "src": "bahikhata_ai_seed_deck_sample.pdf, slide 10"}, {"q": "How many paying customers are there?", "a": "18 paying customers and about USD 205,000 in annual recurring revenue.", "src": "bahikhata_ai_seed_deck_sample.pdf, slide 6"}, {"q": "Who are the competitors?", "a": "The deck claims there are no direct competitors. An investor will not accept that.", "src": "bahikhata_ai_seed_deck_sample.pdf, slide 8"}, {"q": "What is the customer retention rate?", "a": "The deck does not say. That is a gap to fix before the next pitch.", "src": ""}]}</script></div>
+<h2>Create the Knowledge Base</h2>
+<div class="two"><div><p>Go to <strong>Knowledge Base</strong>, select <strong>+ New</strong> and fill in the panel.</p><dl class="spec"><div><dt>Knowledge Base Type</dt><dd>Basic</dd></div><div><dt>Name</dt><dd><code>seed_slides</code></dd></div><div><dt>Description</dt><dd>Sample seed deck for a made-up accounts payable startup</dd></div><div><dt>Vector Store</dt><dd>Qdrant [Lyzr]</dd></div><div><dt>LLM Embedding Model</dt><dd>text-embedding-3-small</dd></div></dl>
+<p>Select <strong>Create Knowledge Base</strong>. The name accepts only lowercase letters, numbers and underscores.</p></div><figure class="fig "><img src="../../assets/img/studio-create-kb.webp" alt="The Create Knowledge Base panel with Knowledge Base Type, Name, Description, Vector Store and LLM Embedding Model" width="1000" height="1439" loading="lazy"><figcaption>The Create Knowledge Base panel. Vector Store names can differ slightly in your account.</figcaption></figure>
+</div>
+<h2>Add the files</h2>
+<ol><li>Open the Knowledge Base and select <strong>Add Source &gt; Add File</strong>.</li><li>Drag in <code>bahikhata_ai_seed_deck_sample.pdf</code>.</li><li>Select <strong>Continue</strong>, then <strong>Upload Files</strong>.</li></ol>
+<div class="note"><p>Studio reads the text on each slide. Numbers that exist only inside a picture will not be found, so add them as text.</p></div>
+<h2>Set retrieval</h2>
+<p>In the Knowledge Base, select <strong>Configure</strong>, set these values and select <strong>Save</strong>.</p>
+<dl class="spec"><div><dt>Retrieval type</dt><dd>Basic</dd></div><div><dt>Number of chunks</dt><dd>10</dd></div><div><dt>Score threshold</dt><dd>0.00</dd></div></dl>
+<p>Ten chunks cover this whole deck, so the review can judge the flow and not one slide alone.</p>
+<h2>Test in Playground Retrieval</h2>
+<p>Type each question and select <strong>Retrieve</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Question</th><th>What should come back</th></tr></thead><tbody><tr><td>What is the ask?</td><td>Slide 10, the ask</td></tr><tr><td>How many paying customers are there?</td><td>Slide 6, traction</td></tr><tr><td>Who are the competitors?</td><td>Slide 8, competition</td></tr><tr><td>What is the customer retention rate?</td><td>No retention figure</td></tr></tbody></table></div>
+<figure class="fig mid"><img src="../../assets/img/studio-playground.webp" alt="A Knowledge Base with its source list on the left and Playground Retrieval on the right" width="1500" height="1126" loading="lazy"><figcaption>Sources on the left, Playground Retrieval on the right.</figcaption></figure>
+<section class="verify"><h2>Check before you move on</h2><ul><li>The file appears in the source list.</li><li>The retention question returns no retention figure.</li></ul>
+</section>

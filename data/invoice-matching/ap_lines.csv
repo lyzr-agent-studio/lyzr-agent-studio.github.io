@@ -1,0 +1,37 @@
+document_type,document_number,po_number,vendor,sku,description,quantity,unit_price,document_date
+purchase_order,PO-5001,PO-5001,Alder Textiles,TX-201,Linen cushion cover,400,12.50,2026-10-05
+goods_receipt,GR-7001,PO-5001,Alder Textiles,TX-201,Linen cushion cover,400,,2026-10-17
+invoice,INV-8101,PO-5001,Alder Textiles,TX-201,Linen cushion cover,400,12.50,2026-10-20
+purchase_order,PO-5002,PO-5002,Alder Textiles,TX-214,Wool throw,150,38.00,2026-10-07
+goods_receipt,GR-7002,PO-5002,Alder Textiles,TX-214,Wool throw,150,,2026-10-19
+invoice,INV-8102,PO-5002,Alder Textiles,TX-214,Wool throw,150,41.80,2026-10-22
+purchase_order,PO-5003,PO-5003,Brightkiln Ceramics,CR-110,Stoneware mug,1200,4.20,2026-10-09
+goods_receipt,GR-7003,PO-5003,Brightkiln Ceramics,CR-110,Stoneware mug,1200,,2026-10-21
+invoice,INV-8103,PO-5003,Brightkiln Ceramics,CR-110,Stoneware mug,1200,4.20,2026-10-24
+purchase_order,PO-5004,PO-5004,Brightkiln Ceramics,CR-131,Serving bowl,300,16.75,2026-10-11
+goods_receipt,GR-7004,PO-5004,Brightkiln Ceramics,CR-131,Serving bowl,300,,2026-10-23
+invoice,INV-8104,PO-5004,Brightkiln Ceramics,CR-131,Serving bowl,300,16.75,2026-10-26
+purchase_order,PO-5005,PO-5005,Fernhill Timber,WD-045,Oak side table,80,92.00,2026-10-13
+goods_receipt,GR-7005,PO-5005,Fernhill Timber,WD-045,Oak side table,74,,2026-10-25
+invoice,INV-8105,PO-5005,Fernhill Timber,WD-045,Oak side table,80,92.00,2026-10-28
+purchase_order,PO-5006,PO-5006,Fernhill Timber,WD-052,Ash shelf,220,41.50,2026-10-15
+goods_receipt,GR-7006,PO-5006,Fernhill Timber,WD-052,Ash shelf,220,,2026-10-27
+invoice,INV-8106,PO-5006,Fernhill Timber,WD-052,Ash shelf,220,41.50,2026-10-30
+purchase_order,PO-5007,PO-5007,Lumen Works,LT-300,Desk lamp,500,27.40,2026-10-17
+goods_receipt,GR-7007,PO-5007,Lumen Works,LT-300,Desk lamp,500,,2026-10-29
+invoice,INV-8107,PO-5007,Lumen Works,LT-300,Desk lamp,500,27.80,2026-11-01
+purchase_order,PO-5008,PO-5008,Lumen Works,LT-318,Pendant shade,180,54.00,2026-10-19
+invoice,INV-8108,PO-5008,Lumen Works,LT-318,Pendant shade,180,54.00,2026-11-03
+purchase_order,PO-5009,PO-5009,Osier Baskets,BK-020,Storage basket,600,9.90,2026-10-21
+goods_receipt,GR-7009,PO-5009,Osier Baskets,BK-020,Storage basket,600,,2026-11-02
+invoice,INV-8109,PO-5009,Osier Baskets,BK-020,Storage basket,600,9.90,2026-11-05
+purchase_order,PO-5010,PO-5010,Osier Baskets,BK-027,Laundry hamper,240,23.60,2026-10-23
+goods_receipt,GR-7010,PO-5010,Osier Baskets,BK-027,Laundry hamper,240,,2026-11-04
+invoice,INV-8110,PO-5010,Osier Baskets,BK-027,Laundry hamper,240,23.60,2026-11-07
+invoice,INV-8190,PO-5010,Osier Baskets,BK-027,Laundry hamper,240,23.60,2026-11-13
+purchase_order,PO-5011,PO-5011,Paxton Glass,GL-410,Water carafe,350,14.80,2026-10-25
+goods_receipt,GR-7011,PO-5011,Paxton Glass,GL-410,Water carafe,350,,2026-11-06
+invoice,INV-8111,PO-5011,Paxton Glass,GL-410,Water carafe,350,14.80,2026-11-09
+purchase_order,PO-5012,PO-5012,Paxton Glass,GL-422,Tumbler set,420,19.25,2026-10-27
+goods_receipt,GR-7012,PO-5012,Paxton Glass,GL-422,Tumbler set,420,,2026-11-08
+invoice,INV-8112,PO-5012,Paxton Glass,GL-422,Tumbler set,420,19.25,2026-11-11

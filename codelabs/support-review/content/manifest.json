@@ -1,0 +1,38 @@
+{
+  "title": "Support Conversation Review",
+  "progressKey": "cobuild-support-review",
+  "steps": [
+    {
+      "file": "01-overview.html",
+      "title": "Overview"
+    },
+    {
+      "file": "02-knowledge-base.html",
+      "title": "Knowledge Base"
+    },
+    {
+      "file": "03-conversation-summary-action-tracker.html",
+      "title": "Summary & Action Tracker"
+    },
+    {
+      "file": "04-customer-support-sentiment-insight-analyzer.html",
+      "title": "Sentiment & Insight Analyzer"
+    },
+    {
+      "file": "05-qa-scoring-agent.html",
+      "title": "QA Scoring Agent"
+    },
+    {
+      "file": "06-managerial-agent.html",
+      "title": "Managerial Agent"
+    },
+    {
+      "file": "07-test.html",
+      "title": "Test the full run"
+    },
+    {
+      "file": "08-deploy.html",
+      "title": "Deploy"
+    }
+  ]
+}

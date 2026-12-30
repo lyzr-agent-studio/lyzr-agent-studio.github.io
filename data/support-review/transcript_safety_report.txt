@@ -1,0 +1,12 @@
+CHAT TRANSCRIPT 2 (SAMPLE, MADE UP)
+Channel: app chat
+
+Agent: Hello, you are chatting with Lee from Oakmere Home. What can I do for you?
+Customer: I bought the Brindle two-slot toaster in your store last week. This morning it gave me an electric shock when I touched the lever.
+Agent: Sorry to hear the toaster is not working well. Do you have your receipt?
+Customer: Yes. It is not that it does not work. It gave me a shock.
+Agent: No problem. You can return unused items within 30 days, and refunds take 5 to 7 business days after we receive the item.
+Customer: So I should just bring it back?
+Agent: Yes, any store can help you. Is there anything else?
+Customer: No, that is all.
+Agent: Thanks for chatting with us. Goodbye.

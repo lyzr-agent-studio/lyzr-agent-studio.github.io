@@ -1,0 +1,42 @@
+CAMPAIGN DATA (SAMPLE, MADE UP)
+Company: Tallybrook, month-end close software
+Campaign: Close Faster, 4 weeks, 2 to 29 November 2026
+Goal: 320 trial or checklist conversions at USD 95 per conversion or less
+
+WEEKLY RESULTS
+channel | week | impressions | clicks | conversions | spend_usd
+Email | 1 | 40000 | 1040 | 36 | 1100
+Email | 2 | 40000 | 1020 | 35 | 1100
+Email | 3 | 40000 | 1010 | 34 | 1100
+Email | 4 | 40000 | 1000 | 34 | 1100
+LinkedIn ads | 1 | 90000 | 630 | 14 | 2400
+LinkedIn ads | 2 | 90000 | 560 | 11 | 2400
+LinkedIn ads | 3 | 90000 | 470 | 8 | 2400
+LinkedIn ads | 4 | 90000 | 380 | 6 | 2400
+Paid search | 1 | 20000 | 900 | 36 | 3000
+Paid search | 2 | 20000 | 920 | 37 | 3000
+Paid search | 3 | 20000 | 1000 | 38 | 3800
+Paid search | 4 | 20000 | 1010 | 38 | 3800
+Display ads | 1 | 150000 | 450 | 3 | 900
+Display ads | 2 | 150000 | 440 | 2 | 900
+Display ads | 3 | 150000 | 430 | 2 | 900
+Display ads | 4 | 150000 | 420 | 2 | 900
+
+SEGMENTS (all channels)
+segment | impressions | clicks | conversions | ctr_week_1_pct | ctr_week_4_pct
+Operations leads | 420000 | 4900 | 196 | 1.18 | 1.15
+Finance leads | 380000 | 3580 | 104 | 0.95 | 0.93
+IT admins | 400000 | 3200 | 36 | 0.95 | 0.66
+
+MESSAGES (all channels)
+id | headline | call to action | impressions | clicks | conversions
+A | Close your month-end in 2 days | Get the checklist | 240000 | 4560 | 187
+B | Start your free 14-day trial today | Start free trial | 190000 | 3040 | 36
+C | The enterprise-grade finance automation platform | Learn more | 520000 | 2600 | 31
+D | The month-end checklist for finance teams | Download the checklist | 250000 | 1480 | 82
+
+LANDING PAGE FOR MESSAGE B
+https://lyzr-agent-studio.github.io/data/campaign-review/landing/
+
+NOT AVAILABLE
+Revenue by channel, search terms, survey answers

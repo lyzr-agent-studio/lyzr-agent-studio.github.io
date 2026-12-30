@@ -1,0 +1,23 @@
+<h1>Keep questions and answers apart</h1>
+<p class="lead">Two Knowledge Bases do the work here. One holds what the buyer asks. The other holds what you can truthfully say.</p>
+<div class="lanes" role="group" aria-label="Which files feed which agents"><div class="lh"><span>Raw data</span><span>Goes into</span><span>Used by</span></div><div class="lane a"><ul><li>nbu_agent_platform_rfp.pdf</li><li>hecvat_style_questions.pdf</li></ul><strong>kb_rfp</strong><ul><li>RFP Extractor Agent</li></ul></div><div class="lane b"><ul><li>lyzr_kb_vendor.pdf</li></ul><strong>kb_vendor</strong><ul><li>RFP Responder</li><li>RFP Reviewer</li></ul></div></div>
+<div class="note warn"><p>If both sat in one Knowledge Base, the Responder could retrieve the question "Can a Knowledge Base connect to Amazon S3?" and treat it as evidence.</p></div>
+<h2>How your file reaches the agent</h2>
+<p>Follow the vendor document from raw data to a cited answer.</p>
+<div class="flow"><script type="application/json">{"type": "kb", "kb": "kb_vendor", "files": ["lyzr_kb_vendor.pdf"], "store": "Qdrant [Lyzr]", "embed": "text-embedding-3-small", "size": 45, "overlap": 10, "agent": "RFP Responder", "queries": [{"q": "Where can the platform be deployed?", "a": "On Lyzr Cloud, in your own cloud or on-premise. It can also run fully air-gapped.", "src": "lyzr_kb_vendor.pdf, DOC-03"}, {"q": "Which file types can a Knowledge Base read?", "a": "PDF, DOCX and TXT files of up to 15 MB each.", "src": "lyzr_kb_vendor.pdf, DOC-05"}, {"q": "Do you support SAML single sign-on?", "a": "Yes. Lyzr supports single sign-on with SAML.", "src": "lyzr_kb_vendor.pdf, DOC-09"}, {"q": "What is your cyber insurance coverage amount?", "a": "NEEDS_SME: the cyber insurance coverage amount. A person has to supply it.", "src": ""}]}</script></div>
+<h2>Create the Knowledge Base</h2>
+<div class="two"><div><p>Go to <strong>Knowledge Base</strong>, select <strong>+ New</strong> and fill in the panel.</p><dl class="spec"><div><dt>Knowledge Base Type</dt><dd>Basic</dd></div><div><dt>Name</dt><dd><code>kb_vendor</code></dd></div><div><dt>Description</dt><dd>Vendor internal document details</dd></div><div><dt>Vector Store</dt><dd>Qdrant [Lyzr]</dd></div><div><dt>LLM Embedding Model</dt><dd>text-embedding-3-small</dd></div></dl>
+<p>Select <strong>Create Knowledge Base</strong>. The name accepts only lowercase letters, numbers and underscores.</p></div><figure class="fig "><img src="../../assets/img/studio-create-kb.webp" alt="The Create Knowledge Base panel with Knowledge Base Type, Name, Description, Vector Store and LLM Embedding Model" width="1000" height="1439" loading="lazy"><figcaption>The Create Knowledge Base panel. Vector Store names can differ slightly in your account.</figcaption></figure>
+</div>
+<h2>Repeat for the buyer documents</h2>
+<dl class="spec"><div><dt>Name</dt><dd><code>kb_rfp</code></dd></div><div><dt>Description</dt><dd>The questions (buyer side) and information</dd></div><div><dt>Files</dt><dd><code>nbu_agent_platform_rfp.pdf</code>, <code>hecvat_style_questions.pdf</code></dd></div></dl>
+<h2>Set retrieval</h2>
+<p>In the Knowledge Base, select <strong>Configure</strong>, set these values and select <strong>Save</strong>.</p>
+<dl class="spec"><div><dt>Retrieval type</dt><dd>Basic</dd></div><div><dt>Number of chunks</dt><dd>10</dd></div><div><dt>Score threshold</dt><dd>0.00</dd></div></dl>
+<p>Use the same values for both. Ten chunks give the Extractor enough of the RFP to work through each section.</p>
+<h2>Test in Playground Retrieval</h2>
+<p>Type each question and select <strong>Retrieve</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Question</th><th>What should come back</th></tr></thead><tbody><tr><td>Where can the platform be deployed?</td><td>DOC-03 Deployment</td></tr><tr><td>Which file types can a Knowledge Base read?</td><td>DOC-05 Models and Knowledge Bases</td></tr><tr><td>Do you support SAML single sign-on?</td><td>DOC-09 Security</td></tr><tr><td>What is your cyber insurance coverage amount?</td><td>Nothing that states an amount</td></tr></tbody></table></div>
+<figure class="fig mid"><img src="../../assets/img/studio-playground.webp" alt="A Knowledge Base with its source list on the left and Playground Retrieval on the right" width="1500" height="1126" loading="lazy"><figcaption>Sources on the left, Playground Retrieval on the right.</figcaption></figure>
+<section class="verify"><h2>Check before you move on</h2><ul><li><code>kb_rfp</code> holds two files and <code>kb_vendor</code> holds one.</li><li>The Amazon S3 sentence comes back from <code>kb_vendor</code>.</li></ul>
+</section>

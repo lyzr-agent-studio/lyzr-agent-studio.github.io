@@ -1,0 +1,122 @@
+<h1>Match Data Analyst</h1>
+<p class="lead">This agent gets the facts: what was ordered, received and billed. It does not judge them.</p>
+<h2>Name and Model</h2>
+<p>Select <strong>Create Agent</strong> and fill in these fields.</p>
+<dl class="spec"><div><dt>Name</dt><dd><strong>Match Data Analyst</strong></dd></div><div><dt>Description</dt><dd>Lines up each invoice with its purchase order and goods receipt.</dd></div><div><dt>Model</dt><dd><code>OpenAI / gpt-6.3-astra</code></dd></div></dl>
+<h2>Role, Goal and Instructions</h2>
+<p>Paste each block into the field with the same name.</p>
+<div class="code"><div class="top">Role <button type="button" data-copy>Copy</button></div><pre>You are an accounts payable data analyst who prepares three-way match data.</pre></div>
+<div class="code"><div class="top">Goal <button type="button" data-copy>Copy</button></div><pre>Return one complete row for every invoice, with the matching order and receipt values.</pre></div>
+<div class="code"><div class="top">Instructions <button type="button" data-copy>Copy</button></div><pre>Use Data Query to get the data. All three document types are in one table.
+
+For each invoice, find the purchase order row and the goods receipt row with the same po_number and sku.
+
+Return for each invoice:
+- invoice number, po_number, vendor, sku
+- ordered, received and billed quantity
+- purchase order price and invoice price
+- price_difference_percent = (invoice price / purchase order price - 1) x 100, rounded to 2 decimals
+- invoice_total = billed quantity x invoice price
+- possible_duplicate_of: the lower invoice number from the same vendor with the same po_number, sku and billed quantity. Use null if there is none.
+
+RULES
+- Include every invoice, also when the order or receipt is missing. Use null for missing values. Never use 0.
+- Calculate in SQL, not in your head.
+- Do not decide if an invoice passes. Do not mention policy.
+
+Return only the configured JSON.</pre></div>
+<h2>Add Data Query</h2>
+<div class="two"><div><p>Under <strong>Features</strong>, select <strong>+ Add</strong> on the <strong>Data Query</strong> card.</p><dl class="spec"><div><dt>Semantic Data Model</dt><dd><code>ap_match_model</code></dd></div><div><dt>Max tries</dt><dd>3</dd></div><div><dt>Time limit (s)</dt><dd>60</dd></div><div><dt>Schema lookup</dt><dd>Agent looks up schema (default)</dd></div><div><dt>Run as a tool</dt><dd>On</dd></div><div><dt>Ask clarifying questions</dt><dd>Off</dd></div><div><dt>Auto train agent</dt><dd>Off</dd></div></dl>
+<p><strong>Run as a tool</strong> is on because the agent has to format the rows after the query. <strong>Ask clarifying questions</strong> is off because its caller is another agent.</p></div><figure class="fig small"><img src="../../assets/img/studio-data-query.webp" alt="The Configure Data Query panel with its default settings" width="552" height="1039" loading="lazy"><figcaption>The Configure Data Query panel with its defaults, before you change the switches.</figcaption></figure>
+</div>
+<h2>Structured Output</h2>
+<p>The reviewer needs every field, including the empty ones. Turn on <strong>Structured Output</strong> and paste this JSON schema.</p>
+<div class="code"><div class="top">JSON schema <button type="button" data-copy>Copy</button></div><pre>{
+  &quot;name&quot;: &quot;three_way_match&quot;,
+  &quot;strict&quot;: true,
+  &quot;schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;lines&quot;: {
+        &quot;type&quot;: &quot;array&quot;,
+        &quot;items&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;invoice&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;po_number&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;vendor&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;sku&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;ordered&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;received&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;billed&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;po_price&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;invoice_price&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;price_difference_percent&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;invoice_total&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;possible_duplicate_of&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;invoice&quot;,
+            &quot;po_number&quot;,
+            &quot;vendor&quot;,
+            &quot;sku&quot;,
+            &quot;ordered&quot;,
+            &quot;received&quot;,
+            &quot;billed&quot;,
+            &quot;po_price&quot;,
+            &quot;invoice_price&quot;,
+            &quot;price_difference_percent&quot;,
+            &quot;invoice_total&quot;,
+            &quot;possible_duplicate_of&quot;
+          ],
+          &quot;additionalProperties&quot;: false
+        }
+      }
+    },
+    &quot;required&quot;: [
+      &quot;lines&quot;
+    ],
+    &quot;additionalProperties&quot;: false
+  }
+}</pre></div>
+<section class="verify"><h2>Check before you move on</h2><ul><li>Ask for all invoices. You get 13 rows.</li><li>INV-8108 has <code>received: null</code>, not 0.</li><li>INV-8190 names INV-8110 as its possible duplicate.</li></ul>
+</section>
